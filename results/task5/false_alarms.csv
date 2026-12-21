@@ -1,0 +1,4 @@
+,false alarms per 1M benign flows
+Logistic regression,11866.0
+HistGradientBoosting,311.0
+MLP,1435.0

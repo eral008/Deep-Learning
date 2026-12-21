@@ -1,0 +1,7 @@
+Label,ML-Friday-WorkingHours-Afternoon-DDos,ML-Friday-WorkingHours-Afternoon-PortScan,ML-Friday-WorkingHours-Morning,ML-Monday-WorkingHours,ML-Thursday-WorkingHours-Afternoon-Infilteration,ML-Thursday-WorkingHours-Morning-WebAttacks,ML-Tuesday-WorkingHours,ML-Wednesday-workingHours
+BENIGN,32,245,112,437,207,135,261,348
+Bot,0,0,10,0,0,0,0,0
+DDoS,2,0,0,0,0,0,0,0
+DoS Hulk,0,0,0,0,0,0,0,949
+FTP-Patator,0,0,0,0,0,0,3,0
+PortScan,0,126,0,0,0,0,0,0

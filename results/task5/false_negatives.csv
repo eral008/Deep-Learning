@@ -1,0 +1,11 @@
+day,attack,port,score,Flow Duration,Total Fwd Packets,Total Backward Packets,Total Length of Fwd Packets,Total Length of Bwd Packets,Flow Bytes/s,Flow Packets/s,Init_Win_bytes_forward,PSH Flag Count
+ML-Wednesday-workingHours,DoS Hulk,80,0.45601815,1246.0,2.0,0.0,0.0,0.0,0.0,1605.1365,251.0,0.0
+ML-Tuesday-WorkingHours,SSH-Patator,22,0.044084594,65.0,1.0,1.0,0.0,0.0,0.0,30769.23,259.0,0.0
+ML-Wednesday-workingHours,DoS Hulk,80,0.42883185,1.0,3.0,0.0,0.0,0.0,0.0,3e+06,274.0,0.0
+ML-Wednesday-workingHours,DoS Hulk,80,0.22206835,555.0,2.0,0.0,0.0,0.0,0.0,3603.6035,274.0,0.0
+ML-Thursday-WorkingHours-Morning-WebAttacks,Web Attack - Brute Force,80,0.010061198,66.0,1.0,1.0,0.0,0.0,0.0,30303.031,1444.0,0.0
+ML-Wednesday-workingHours,DoS Hulk,80,0.39929393,1002.0,2.0,0.0,0.0,0.0,0.0,1996.0079,296.0,0.0
+ML-Wednesday-workingHours,DoS Hulk,80,0.45959675,233.0,3.0,0.0,0.0,0.0,0.0,12875.536,251.0,0.0
+ML-Thursday-WorkingHours-Morning-WebAttacks,Web Attack - Brute Force,80,0.06026788,111.0,1.0,1.0,0.0,0.0,0.0,18018.018,237.0,0.0
+ML-Wednesday-workingHours,DoS Hulk,80,0.42830402,1064.0,2.0,0.0,0.0,0.0,0.0,1879.6992,274.0,0.0
+ML-Friday-WorkingHours-Afternoon-DDos,DDoS,80,0.0048856377,98286.0,1.0,1.0,6.0,1375.0,14050.831,20.348778,256.0,0.0

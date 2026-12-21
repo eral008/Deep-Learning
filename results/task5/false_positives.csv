@@ -1,0 +1,11 @@
+day,attack,port,score,Flow Duration,Total Fwd Packets,Total Backward Packets,Total Length of Fwd Packets,Total Length of Bwd Packets,Flow Bytes/s,Flow Packets/s,Init_Win_bytes_forward,PSH Flag Count
+ML-Friday-WorkingHours-Afternoon-PortScan,BENIGN,8080,0.6264027,1.025056e+06,3.0,3.0,0.0,18.0,17.560017,5.8533387,8192.0,1.0
+ML-Friday-WorkingHours-Afternoon-PortScan,BENIGN,8080,0.6384574,1.021905e+06,3.0,3.0,0.0,18.0,17.614162,5.8713875,8192.0,1.0
+ML-Wednesday-workingHours,BENIGN,443,0.8794875,11133.0,5.0,1.0,30.0,0.0,2694.6914,538.9383,0.0,0.0
+ML-Tuesday-WorkingHours,BENIGN,443,0.98887503,1.395981e+06,2.0,0.0,276.0,0.0,197.71043,1.4326843,322.0,0.0
+ML-Wednesday-workingHours,BENIGN,443,0.51523477,1.2570727e+07,8.0,0.0,48.0,0.0,3.818395,0.63639915,254.0,0.0
+ML-Monday-WorkingHours,BENIGN,443,0.76579833,13971.0,3.0,1.0,18.0,0.0,1288.383,286.30734,0.0,0.0
+ML-Monday-WorkingHours,BENIGN,443,0.98763174,435187.0,4.0,0.0,24.0,0.0,55.148705,9.191451,245.0,0.0
+ML-Friday-WorkingHours-Afternoon-PortScan,BENIGN,8080,0.65772367,996976.0,3.0,3.0,0.0,18.0,18.054598,6.018199,8192.0,1.0
+ML-Friday-WorkingHours-Afternoon-PortScan,BENIGN,8080,0.6206332,1.002258e+06,3.0,3.0,0.0,18.0,17.959448,5.9864826,8192.0,1.0
+ML-Thursday-WorkingHours-Morning-WebAttacks,BENIGN,443,0.90795195,2.6692012e+07,42.0,53.0,4870.0,7903.0,478.53268,3.5591173,29200.0,1.0

@@ -1,0 +1,10 @@
+,FN,TP,FP,TN
+Flow Duration,243.0,6.655789e+07,1.016182e+06,59318.0
+Total Fwd Packets,2.0,5.0,3.0,2.0
+Total Backward Packets,0.0,5.0,1.0,2.0
+Total Length of Fwd Packets,0.0,293.0,0.0,74.0
+Total Length of Bwd Packets,0.0,11595.0,0.0,172.0
+Flow Bytes/s,0.0,138.19292,17.70803,3763.7498
+Flow Packets/s,9174.312,0.1892184,5.9244337,65.528656
+Init_Win_bytes_forward,256.0,256.0,8192.0,60.0
+PSH Flag Count,0.0,0.0,1.0,0.0

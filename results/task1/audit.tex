@@ -1,0 +1,16 @@
+\begin{tabular}{lll}
+\toprule
+Finding & Quantity & Conclusion \\
+\midrule
+Exact duplicate rows & 331,200 & Remove before splitting \\
+Conflicting feature vectors & 719 (7,144 rows) & Ambiguous ground truth \\
+NaN values & 1,358 in 1 columns & Impute, fit on train \\
+Infinity values & 4,376 in 2 columns & Convert to NaN, then impute \\
+Negative values & 2,446,321 in 13 columns & Physically invalid or sentinel \\
+Constant columns & 8 & No information; drop (fit on train) \\
+Identical columns & 14 & Redundant; drop \\
+Broken label strings & 3 & Repair encoding \\
+Destination Port present & yes & Shortcut risk \\
+Mislabelled flows (Engelen et al., 2021) & not measurable here & Limitation to report \\
+\bottomrule
+\end{tabular}

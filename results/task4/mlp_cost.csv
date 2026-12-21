@@ -1,0 +1,5 @@
+,value
+parameters,57857.0
+"training time, 3 seeds (s)",5058.993007619
+"training time, best seed (s)",1918.8476328899999
+"inference per 10,000 flows (s)",0.3160391655001149

@@ -1,0 +1,8 @@
+data/
+*.csv.zip
+*.pcap_ISCX.csv
+MachineLearningCSV.*
+.ipynb_checkpoints/
+artifacts/
+mlp_model.py
+__pycache__/

@@ -1,0 +1,96 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,url}
+\newcommand{\TODO}[1]{\textbf{[TODO: #1]}}
+\newcommand{\tab}[3]{\begin{table}[htbp]\caption{#2}\label{tab:#3}\centering
+ \IfFileExists{../results/#1.tex}{\resizebox{\columnwidth}{!}{\input{../results/#1.tex}}}{\TODO{run notebook: #1}}\end{table}}
+\newcommand{\fig}[3]{\begin{figure}[htbp]\centering
+ \IfFileExists{../results/#1.png}{\includegraphics[width=\columnwidth]{../results/#1.png}}{\TODO{run notebook: #1}}
+ \caption{#2}\label{fig:#3}\end{figure}}
+\newcommand{\shot}[2]{\begin{figure}[htbp]\centering
+ \IfFileExists{screenshots/#1.png}{\includegraphics[width=\columnwidth]{screenshots/#1.png}}{\fbox{Add screenshots/#1.png}}
+ \caption{#2}\end{figure}}
+\begin{document}
+\title{Leakage-Free Data Preparation and MLP-Based Intrusion Detection on CIC-IDS2017}
+\author{\IEEEauthorblockN{\TODO{names}}\IEEEauthorblockA{Astana IT University}}
+\maketitle
+\begin{abstract}
+\TODO{100--150 words: what you did and the main result with a number.}
+\end{abstract}
+\section{Introduction}
+\TODO{In your own words: the task, and why leakage is a problem.}
+\section{Data}
+We use the eight flow-level CSV files of CIC-IDS2017 \cite{cic}. Numeric columns are read as 32-bit floats. The task is binary (benign 0, attack 1); attack names are kept for error analysis. Table~\ref{tab:audit} summarises the audit, Table~\ref{tab:days} and Fig.~\ref{fig:days} show the label distribution, and Table~\ref{tab:invalid} lists invalid values.
+\tab{task1/audit}{Audit findings}{audit}
+\tab{task1/label_per_day}{Flows per label and capture session}{days}
+\fig{task1/label_per_day}{Label distribution per day}{days}
+\tab{task1/invalid_values}{NaN, infinite and negative values per column}{invalid}
+\TODO{Interpret the findings; answer the two Task 1 questions.}
+\section{Method}
+\subsection{Cleaning and splits}
+Cleaning follows a fixed order. First, columns identical to another column and Destination Port are removed; the port could act as a shortcut because several attacks in this testbed target one port. Second, infinite values are marked missing and negative values are clipped to zero, with flag columns for unobserved TCP window sizes. Third, vectors labelled both benign and attack are dropped, and exact duplicates are reduced to one copy. The result is split 70/15/15, stratified by the binary label (seed 42). Table~\ref{tab:dedup} gives row counts, Table~\ref{tab:split} the split sizes and Table~\ref{tab:overlap} the hash overlap. A manifest of row indices and hashes is saved.
+\tab{task2/dedup_counts}{Row counts during cleaning}{dedup}
+\tab{task2/split_sizes}{Split sizes}{split}
+\tab{task2/overlap}{Feature-vector hashes shared between splits}{overlap}
+Median imputation, constant-feature removal and standardisation are fitted on the training set only; the $\log(1+x)$ transform is stateless.
+\subsection{Models}
+Logistic regression with balanced class weights and histogram gradient boosting are the baselines. The MLP uses ReLU, dropout, Adam with weight decay, a weighted binary cross-entropy loss and early stopping on validation PR-AUC. All hyperparameters are selected by validation PR-AUC on a stratified training subsample of at most 200,000 rows (Tables~\ref{tab:slr}--\ref{tab:smlp}); final models are trained on the full training set. The final MLP is run with seeds 42, 43 and 44 (Table~\ref{tab:seeds}).
+\tab{task3/search_logreg}{Logistic regression search}{slr}
+\tab{task3/search_hgb}{Gradient boosting search}{shgb}
+\tab{task4/search_mlp}{MLP search}{smlp}
+\tab{task4/mlp_seeds}{MLP results across seeds (validation)}{seeds}
+\tab{task4/mlp_cost}{MLP parameters and timings}{mlpcost}
+\TODO{State chosen configurations, mean and standard deviation; answer Task 2--4 questions.}
+\section{Results}
+The decision threshold of each model maximises F1 on validation and is applied unchanged to the test set. Table~\ref{tab:test} compares the models, Table~\ref{tab:cost} their cost, Fig.~\ref{fig:curves} the training behaviour, Fig.~\ref{fig:cm} the errors of the model with the best validation PR-AUC, and Table~\ref{tab:recall} detection per attack.
+\tab{task5/test_metrics}{Test-set metrics}{test}
+\tab{task5/cost}{Computational cost}{cost}
+\fig{task4/learning_curves}{Loss and validation PR-AUC per epoch}{curves}
+\fig{task5/confusion_matrix}{Confusion matrix, test set}{cm}
+\tab{task5/recall_per_attack}{Detected / total per attack}{recall}
+\tab{task5/error_profile}{Median feature values by outcome}{profile}
+\tab{task5/false_alarms}{False alarms per million benign flows}{alarms}
+\TODO{Error analysis of at least ten flows; best model and whether it is worth its cost; Task 5 questions. Draw no conclusions from classes with few test examples.}
+\section{Leakage Experiment}
+The naive pipeline skips deduplication, fits preprocessing on all rows and splits raw rows at random, using gradient boosting with unchanged settings. Variant A keeps the clean feature set; variant B adds Destination Port. Table~\ref{tab:leak} compares the metrics and Table~\ref{tab:copies} counts test rows copied in training.
+\tab{task6/leakage_comparison}{Clean versus naive pipelines}{leak}
+\tab{task6/leakage_copies}{Naive test rows with an exact copy in training}{copies}
+\TODO{Explain the differences you observe (including if they are small), why naive numbers must not be reported, and answer the Task 6 questions.}
+\section{Discussion and Limitations}
+\TODO{What your results do not show.} Points to assess: the random stratified split does not test future traffic or unseen attack families; the data come from one testbed; labelling errors documented in \cite{engelen} were not corrected; reading as float32 may merge nearly identical rows; identical columns were identified on the full data without using labels.
+\section{Conclusion}
+\TODO{Conclusion with numbers.}
+\begin{thebibliography}{1}
+\bibitem{cic} I. Sharafaldin, A. H. Lashkari, and A. A. Ghorbani, ``Toward generating a new intrusion detection dataset and intrusion traffic characterization,'' in \emph{Proc. ICISSP}, 2018.
+\bibitem{engelen} G. Engelen, V. Rimmer, and W. Joosen, ``Troubleshooting an intrusion detection dataset: the CICIDS2017 case study,'' in \emph{Proc. IEEE Security and Privacy Workshops}, 2021.
+\bibitem{arp} D. Arp \emph{et al.}, ``Dos and don'ts of machine learning in computer security,'' in \emph{Proc. USENIX Security}, 2022.
+\end{thebibliography}
+\TODO{Cite \cite{arp} where you discuss pitfalls.}
+\appendices
+\section{Evidence}
+\shot{A1}{Task 1: label distribution per day}
+\shot{A2}{Task 1: duplicate and conflict count}
+\shot{A3}{Task 1: audit table}
+\shot{A4}{Task 2: row counts before and after deduplication}
+\shot{A5}{Task 2: preprocessing fit on train}
+\shot{A6}{Task 2: overlap check}
+\clearpage
+\shot{A7}{Task 2: split sizes and labels}
+\shot{A8}{Task 3: search loop and tables}
+\shot{A9}{Task 4: model class}
+\shot{A10}{Task 4: training loop with early stopping}
+\shot{A11}{Task 4: learning curves}
+\shot{A12}{Task 4: three seeds}
+\clearpage
+\shot{A13}{Task 4: parameters and timings}
+\shot{A14}{Task 5: test evaluation and metrics}
+\shot{A15}{Task 5: confusion matrix}
+\shot{A16}{Task 5: recall per attack}
+\shot{A17}{Task 6: naive pipeline code}
+\shot{A18}{Task 6: copies in train}
+\clearpage
+\shot{A19}{Task 6: naive versus clean}
+\section{Contributions and Disclosure}
+\TODO{Each member's contribution with commit references.}
+
+\textbf{AI use:} an AI assistant (Claude, Anthropic) generated the notebook code, the README and a draft of the Data, Method and Leakage description in this report. It did not have the dataset and produced no results. \TODO{What you verified and changed yourselves.}
+\end{document}
