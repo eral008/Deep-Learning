@@ -1,7 +1,7 @@
 # DLC Assignment 1
 
-## Data (not included, do not commit)
-From the official CIC-IDS2017 page download `MachineLearningCSV.zip` and `.md5`. Put both in `data/`, then
+## Data
+Download from the official CIC-IDS2017 page download `MachineLearningCSV.zip` and `.md5`. Put both in `data/`, then
 `cd data && md5sum -c MachineLearningCSV.md5 && unzip MachineLearningCSV.zip`
 
 ## Run
